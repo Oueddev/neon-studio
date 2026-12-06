@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Néon Studio — ta chanson sur mesure, en quelques minutes</title>
+<meta name="description" content="Décris ton histoire, choisis un style : Néon Studio crée une chanson originale avec voix, paroles et musique. Livraison MP3 sur WhatsApp, paiement Orange Money.">
+<meta property="og:title" content="Néon Studio — ta chanson sur mesure">
+<meta property="og:description" content="Une chanson originale pour un anniversaire, un mariage, une déclaration. À partir de 200 F.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a1e;
+  --bg2:#120a2e;
+  --surface:rgba(255,255,255,.045);
+  --stroke:rgba(255,255,255,.10);
+  --text:#f4f2ff;
+  --muted:#a9a4c9;
+  --cyan:#25f4e0;
+  --pink:#ff3fa4;
+  --lime:#c9ff3d;
+  --violet:#8b5cf6;
+  --amber:#ffb020;
+  --radius:22px;
+  --font:'Space Grotesk',system-ui,sans-serif;
+  --display:'Unbounded','Space Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(60vw 60vw at 12% -10%, rgba(139,92,246,.42), transparent 60%),
+    radial-gradient(50vw 50vw at 92% 8%, rgba(255,63,164,.30), transparent 62%),
+    radial-gradient(55vw 55vw at 50% 108%, rgba(37,244,224,.22), transparent 60%),
+    linear-gradient(180deg,#0a0a1e 0%,#120a2e 45%,#0a0a1e 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1;pointer-events:none;animation:float 22s ease-in-out infinite}
+.orb.a{width:420px;height:420px;background:var(--cyan);top:48%;left:-140px}
+.orb.b{width:380px;height:380px;background:var(--pink);top:12%;right:-120px;animation-delay:-7s}
+.orb.c{width:340px;height:340px;background:var(--lime);bottom:-120px;left:45%;opacity:.22;animation-delay:-13s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(30px,-40px,0) scale(1.12)}}
+
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(10,10,30,.62);border-bottom:1px solid var(--stroke)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:1.05rem}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--pink));box-shadow:0 0 18px var(--cyan)}
+.nav-links{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;
+  padding:13px 22px;border-radius:999px;font-family:var(--font);font-weight:600;font-size:.95rem;
+  background:linear-gradient(120deg,var(--cyan),var(--violet) 55%,var(--pink));
+  color:#07071a;box-shadow:0 10px 34px rgba(37,244,224,.22);transition:transform .25s ease,box-shadow .25s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(255,63,164,.28)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--stroke);box-shadow:none}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn.small{padding:9px 16px;font-size:.85rem}
+
+.hero{padding:88px 0 40px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(37,244,224,.35);padding:7px 14px;border-radius:999px;background:rgba(37,244,224,.07)}
+.hero h1{
+  font-family:var(--display);font-weight:900;font-size:clamp(2.3rem,6.6vw,4.6rem);
+  line-height:1.02;letter-spacing:-.03em;margin:26px 0 20px;max-width:15ch;
+}
+.hero h1 span{
+  background:linear-gradient(100deg,var(--cyan),var(--lime) 35%,var(--pink) 78%,var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(255,63,164,.28));
+}
+.hero p.lead{max-width:52ch;color:var(--muted);font-size:1.06rem}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.badge-trial{display:inline-block;margin-top:22px;font-size:.86rem;color:var(--lime);background:rgba(201,255,61,.09);border:1px solid rgba(201,255,61,.3);padding:8px 14px;border-radius:12px}
+
+/* generator card */
+.panel{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid var(--stroke);border-radius:28px;padding:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.09);
+  position:relative;overflow:hidden;
+}
+.panel::before{content:"";position:absolute;inset:-2px;border-radius:30px;padding:1px;background:linear-gradient(135deg,var(--cyan),transparent 40%,var(--pink));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
+.panel h3{font-family:var(--display);font-size:1.02rem;margin:0 0 18px;letter-spacing:-.01em}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--stroke);
+  background:rgba(8,8,26,.62);color:var(--text);font-family:var(--font);font-size:.95rem;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(37,244,224,.14)}
+.field textarea{resize:vertical;min-height:82px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{font-size:.82rem;padding:7px 12px;border-radius:999px;border:1px solid var(--stroke);color:var(--muted);cursor:pointer;background:transparent;font-family:var(--font);transition:.2s}
+.chip:hover,.chip.on{color:#07071a;background:var(--cyan);border-color:var(--cyan)}
+.hint{font-size:.78rem;color:var(--muted);margin-top:10px}
+.status{margin-top:12px;font-size:.88rem;min-height:22px}
+.status.ok{color:var(--lime)} .status.err{color:var(--pink)}
+
+/* sections */
+section{padding:80px 0;position:relative}
+.sec-head{max-width:62ch;margin-bottom:40px}
+.sec-head h2{font-family:var(--display);font-size:clamp(1.6rem,3.6vw,2.5rem);letter-spacing:-.02em;margin:0 0 12px}
+.sec-head p{color:var(--muted);margin:0}
+.kicker{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);margin-bottom:12px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius);padding:24px;transition:.3s}
+.step:hover{border-color:rgba(37,244,224,.45);transform:translateY(-4px)}
+.step .n{font-family:var(--display);font-size:2rem;background:linear-gradient(120deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h4{margin:8px 0 8px;font-size:1.05rem}
+.step p{margin:0;color:var(--muted);font-size:.92rem}
+
+.marquee{overflow:hidden;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);padding:16px 0;margin:20px 0 0;background:rgba(255,255,255,.02)}
+.marquee-inner{display:flex;gap:44px;width:max-content;animation:slide 34s linear infinite;font-family:var(--display);font-size:.95rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.marquee-inner span{white-space:nowrap}
+.marquee-inner span::after{content:"◆";margin-left:44px;color:var(--pink)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.price{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--stroke);border-radius:26px;padding:28px;display:flex;flex-direction:column;position:relative;transition:.3s}
+.price:hover{transform:translateY(-5px);border-color:rgba(255,63,164,.4)}
+.price.pop{border-color:rgba(37,244,224,.55);box-shadow:0 0 0 1px rgba(37,244,224,.25),0 24px 60px rgba(37,244,224,.12)}
+.price.pop .tag{position:absolute;top:-13px;left:24px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:var(--cyan);color:#07071a;padding:5px 12px;border-radius:999px;font-weight:700}
+.price h4{margin:0 0 4px;font-size:1rem;color:var(--muted);font-weight:500}
+.amount{font-family:var(--display);font-size:2.1rem;letter-spacing:-.03em;margin:6px 0 2px}
+.amount small{font-size:.9rem;color:var(--muted);font-family:var(--font)}
+.price ul{list-style:none;padding:0;margin:18px 0 24px;color:var(--muted);font-size:.9rem;flex:1}
+.price li{padding:6px 0 6px 22px;position:relative}
+.price li::before{content:"";position:absolute;left:0;top:13px;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--pink))}
+
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.track{background:var(--surface);border:1px solid var(--stroke);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center}
+.track .art{width:64px;height:64px;border-radius:14px;flex:0 0 64px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;font-family:var(--display);font-size:1.2rem;color:#07071a}
+.track .art.pink{background:linear-gradient(135deg,var(--pink),var(--amber))}
+.track h4{margin:0 0 4px;font-size:.98rem}
+.track p{margin:0 0 8px;color:var(--muted);font-size:.84rem}
+audio{width:100%;height:34px;filter:invert(.92) hue-rotate(160deg)}
+
+.faq{display:grid;gap:12px;max-width:860px}
+details{background:var(--surface);border:1px solid var(--stroke);border-radius:16px;padding:18px 20px}
+details[open]{border-color:rgba(37,244,224,.35)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan);font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:12px 0 0;font-size:.93rem}
+
+.cta-band{background:linear-gradient(120deg,rgba(37,244,224,.14),rgba(255,63,164,.14));border:1px solid var(--stroke);border-radius:30px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.cta-band h3{font-family:var(--display);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 8px;letter-spacing:-.02em}
+.cta-band p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--stroke);padding:36px 0 46px;color:var(--muted);font-size:.88rem}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot a:hover{color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .steps,.prices,.demo{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hero{padding:56px 0 20px}
+  section{padding:56px 0}
+  .cta-band{padding:28px}
+  audio{height:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="dot"></span> NÉON STUDIO</a>
+    <nav class="nav-links">
+      <a href="#comment">Comment ça marche</a>
+      <a href="#ecoute">Écouter</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn small" href="#creer">Créer ma chanson</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Chansons originales · Ouagadougou</span>
+        <h1>Ta histoire devient <span>une chanson</span>.</h1>
+        <p class="lead">Un prénom, une occasion, quelques mots : nous écrivons les paroles, composons la musique et posons une voix. Tu reçois ton MP3 sur WhatsApp, prêt à être partagé.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#creer">Créer ma chanson</a>
+          <a class="btn ghost" href="#ecoute">Écouter un extrait</a>
+        </div>
+        <div class="badge-trial">3 jours d'essai · une première chanson offerte</div>
+      </div>
+
+      <div class="panel" id="creer">
+        <h3>Compose ta chanson</h3>
+        <form id="orderForm" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="prenom">Prénom ou nom</label>
+              <input id="prenom" name="prenom" placeholder="Aïcha" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="occasion">Occasion</label>
+              <select id="occasion" name="occasion">
+                <option>Anniversaire</option>
+                <option>Mariage</option>
+                <option>Déclaration d'amour</option>
+                <option>Baptême</option>
+                <option>Remerciement</option>
+                <option>Hommage</option>
+                <option>Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Style musical</label>
+            <div class="chips" id="styles">
+              <button type="button" class="chip on" data-style="afro-soul">Afro-soul</button>
+            <button type="button" class="chip" data-style="afrobeat">Afrobeat</button>
+            <button type="button" class="chip" data-style="rap melodique">Rap mélodique</button>
+            <button type="button" class="chip" data-style="zouk">Zouk</button>
+            <button type="button" class="chip" data-style="gospel">Gospel</button>
+            <button type="button" class="chip" data-style="coupe-decale">Coupé-décalé</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="voix">Voix</label>
+            <select id="voix" name="voix">
+              <option value="voix feminine">Féminine</option>
+              <option value="voix masculine">Masculine</option>
+              <option value="duo homme femme">Duo</option>
+              <option value="choeurs d'enfants">Chœurs d'enfants</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="details">Ce que la chanson doit dire</label>
+            <textarea id="details" name="details" placeholder="Exemple : pour les 30 ans de ma sœur, parler de son courage et de notre enfance à Koudougou." required></textarea>
+          </div>
+          <button class="btn" type="submit" style="width:100%;justify-content:center">Recevoir ma chanson</button>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+          <p class="hint">Paiement Orange Money ou Moov Money. Aucune carte bancaire demandée.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-inner">
+      <span>Afro-soul</span><span>Afrobeat</span><span>Rap mélodique</span><span>Zouk</span><span>Gospel</span><span>Coupé-décalé</span><span>Mariage</span><span>Anniversaire</span>
+      <span>Afro-soul</span><span>Afrobeat</span><span>Rap mélodique</span><span>Zouk</span><span>Gospel</span><span>Coupé-décalé</span><span>Mariage</span><span>Anniversaire</span>
+    </div>
+  </div>
+
+  <section id="comment">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Le parcours</div>
+        <h2>Trois étapes, aucune compétence musicale.</h2>
+        <p>Tu écris avec tes mots. Nous nous occupons du reste : paroles, mélodie, voix, mixage.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">01</div><h4>Tu racontes</h4><p>Le prénom, l'occasion, deux ou trois souvenirs. Plus c'est précis, plus la chanson te ressemble.</p></div>
+        <div class="step reveal"><div class="n">02</div><h4>Nous composons</h4><p>Paroles originales, style choisi, voix féminine ou masculine. Tu valides le texte avant la version finale.</p></div>
+        <div class="step reveal"><div class="n">03</div><h4>Tu reçois</h4><p>Un fichier MP3 haute qualité sur WhatsApp, avec les paroles écrites. Tu peux le partager librement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ecoute">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Extraits</div>
+        <h2>Écoute la voix avant de commander.</h2>
+        <p>Deux extraits générés par notre moteur : une voix féminine afro-soul, une voix masculine rap mélodique.</p>
+      </div>
+      <div class="demo">
+        <div class="track reveal">
+          <div class="art">♪</div>
+          <div style="flex:1">
+            <h4>Le ciel est à toi</h4>
+            <p>Afro-soul · voix féminine · 39 s</p>
+            <audio controls preload="none" src="demo/le_ciel_est_a_toi.mp3"></audio>
+          </div>
+        </div>
+        <div class="track reveal">
+          <div class="art pink">♫</div>
+          <div style="flex:1">
+            <h4>On avance</h4>
+            <p>Rap mélodique · voix masculine · 31 s</p>
+            <audio controls preload="none" src="demo/on_avance.mp3"></audio>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarifs">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Tarifs</div>
+        <h2>Des prix simples, en francs CFA.</h2>
+        <p>Paiement à la commande par Orange Money ou Moov Money. Pas d'abonnement caché.</p>
+      </div>
+      <div class="prices">
+        <div class="price reveal">
+          <h4>Découverte</h4>
+          <div class="amount">200 F <small>/ 2 chansons</small></div>
+          <ul>
+            <li>2 versions de ta chanson</li>
+            <li>Paroles écrites incluses</li>
+            <li>Livraison WhatsApp</li>
+            <li>Formats MP3</li>
+          </ul>
+          <a class="btn ghost" href="#creer" data-pack="200">Choisir</a>
+        </div>
+        <div class="price pop reveal">
+          <span class="tag">Le plus choisi</span>
+          <h4>Famille</h4>
+          <div class="amount">500 F <small>/ 10 chansons</small></div>
+          <ul>
+            <li>10 chansons au choix</li>
+            <li>Styles et voix variés</li>
+            <li>Une retouche gratuite par titre</li>
+            <li>Livraison WhatsApp</li>
+          </ul>
+          <a class="btn" href="#creer" data-pack="500">Choisir</a>
+        </div>
+        <div class="price reveal">
+          <h4>Studio</h4>
+          <div class="amount">1 000 F <small>/ jour</small></div>
+          <ul>
+            <li>Génération illimitée sur la journée</li>
+            <li>Pour créateurs et événements</li>
+            <li>Tous les styles disponibles</li>
+            <li>Assistance WhatsApp</li>
+          </ul>
+          <a class="btn ghost" href="#creer" data-pack="1000">Choisir</a>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:16px">Formule Studio : usage personnel raisonnable, afin que tout le monde soit servi le même jour.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Questions</div>
+        <h2>Ce que les gens demandent.</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>La chanson est-elle vraiment illimitée avec la formule à 1 000 F ?</summary><p>Sur la journée, oui, dans la limite d'un usage personnel raisonnable. Notre moteur tourne sur une machine de calcul : la seule contrainte réelle est sa capacité à traiter les demandes du jour. Nous plafonnons donc très haut, pour éviter qu'une seule personne bloque les autres clients.</p></details>
+        <details class="reveal"><summary>Combien de temps pour recevoir ma chanson ?</summary><p>Généralement moins d'une heure, et au plus tard dans la journée. Le texte des paroles t'est envoyé avant la version finale si tu le souhaites.</p></details>
+        <details class="reveal"><summary>Puis-je utiliser la chanson publiquement ?</summary><p>Oui : anniversaire, mariage, réseaux sociaux, radio locale. La chanson t'appartient. Nous n'autorisons pas l'imitation de la voix d'un artiste vivant.</p></details>
+        <details class="reveal"><summary>Comment payer sans carte bancaire ?</summary><p>Par Orange Money ou Moov Money, sur le numéro indiqué après ta commande. Tu envoies la capture de la transaction, la production démarre aussitôt.</p></details>
+        <details class="reveal"><summary>Quel moteur utilisez-vous ?</summary><p>Plusieurs moteurs de génération musicale, choisis selon le style et la langue. La plateforme est conçue pour en changer sans interrompre le service : c'est la qualité du résultat qui décide.</p></details>
+        <details class="reveal"><summary>Et si la chanson ne me plaît pas ?</summary><p>Une retouche est incluse. Si le résultat reste loin de ta demande, nous relançons une génération avec un texte corrigé.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h3>Une chanson, c'est un cadeau qu'on réécoute.</h3>
+          <p>Dis-nous pour qui, et nous écrivons le reste.</p>
+        </div>
+        <a class="btn" id="waCta" href="#creer">Parler sur WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> Néon Studio · Ouagadougou, Burkina Faso</div>
+    <div>WhatsApp <a href="https://wa.me/22657857714?text=Bonjour%2C%20je%20viens%20du%20site%20N%C3%A9on%20Studio.">57 85 77 14</a> · <a href="https://oueddev.github.io/massoud/">Portfolio</a></div>
+  </div>
+</footer>
+
+<script>
+/* ------------------------------------------------------------------
+   Couche fournisseurs : le site n'appelle jamais un moteur directement.
+   Il appelle notre Worker (CONFIG.apiBase). Le Worker choisit le moteur
+   (ACE-Step auto-hébergé, Treblo, MusicGPT...) selon la clé et le style.
+   Sans Worker déployé, le site bascule proprement sur WhatsApp.
+------------------------------------------------------------------ */
+const CONFIG = {
+  apiBase: "",                       // ex. "https://neon-studio.ous-ouedraogo2.workers.dev"
+  whatsapp: "22657857714",
+  providers: [
+    { id: "ace-step",  label: "ACE-Step (moteur interne)", enabled: true  },
+    { id: "treblo",    label: "Treblo / Melodia",          enabled: false },
+    { id: "musicgpt",  label: "MusicGPT",                  enabled: false },
+    { id: "deapi",     label: "deAPI",                     enabled: false }
+  ]
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const statusEl = $("#status");
+let style = "afro-soul";
+let pack = null;
+
+$("#year").textContent = new Date().getFullYear();
+
+$$(".chip").forEach(c => c.addEventListener("click", () => {
+  $$(".chip").forEach(x => x.classList.remove("on"));
+  c.classList.add("on");
+  style = c.dataset.style;
+}));
+
+$$("[data-pack]").forEach(a => a.addEventListener("click", () => {
+  pack = a.dataset.pack;
+  setTimeout(() => $("#prenom").focus(), 400);
+}));
+
+function orderText(d) {
+  return [
+    "Bonjour Néon Studio, je veux une chanson.",
+    "Prénom : " + d.prenom,
+    "Occasion : " + d.occasion,
+    "Style : " + d.style,
+    "Voix : " + d.voix,
+    "Détails : " + d.details,
+    pack ? ("Formule : " + pack + " F") : "Formule : à confirmer"
+  ].join("\n");
+}
+
+/* Essai : 3 jours, une chanson offerte, mémorisé sur l'appareil */
+function trial() {
+  const key = "neon_trial_v1";
+  let t = JSON.parse(localStorage.getItem(key) || "null");
+  if (!t) {
+    t = { start: Date.now(), used: 0 };
+    localStorage.setItem(key, JSON.stringify(t));
+  }
+  const days = (Date.now() - t.start) / 86400000;
+  return { active: days < 3, daysLeft: Math.max(0, Math.ceil(3 - days)), used: t.used };
+}
+
+$("#orderForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const d = {
+    prenom: $("#prenom").value.trim(),
+    occasion: $("#occasion").value,
+    style,
+    voix: $("#voix").value,
+    details: $("#details").value.trim()
+  };
+  if (!d.prenom || !d.details) {
+    statusEl.className = "status err";
+    statusEl.textContent = "Il manque le prénom ou les détails de l'histoire.";
+    return;
+  }
+
+  const t = trial();
+  const payload = { ...d, pack, trial: t };
+
+  if (CONFIG.apiBase) {
+    statusEl.className = "status";
+    statusEl.textContent = "Envoi de la commande…";
+    try {
+      const r = await fetch(CONFIG.apiBase + "/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || "Erreur du serveur");
+      statusEl.className = "status ok";
+      statusEl.textContent = "Commande " + j.id + " reçue. Ta chanson arrive sur WhatsApp.";
+    } catch (err) {
+      statusEl.className = "status err";
+      statusEl.textContent = "Le service ne répond pas. Passage par WhatsApp…";
+      openWhatsApp(d, t);
+    }
+    return;
+  }
+
+  openWhatsApp(d, t);
+});
+
+function openWhatsApp(d, t) {
+  const suffix = t.active ? " (essai gratuit : " + t.daysLeft + " jour(s) restant(s))" : "";
+  const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(orderText(d) + suffix);
+  statusEl.className = "status ok";
+  statusEl.textContent = "WhatsApp s'ouvre avec ta commande préremplie. Il ne reste qu'à envoyer.";
+  window.open(url, "_blank");
+}
+
+$("#waCta").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Bonjour Néon Studio, je veux une chanson.");
+
+/* Révélation au défilement, lente */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en, i) => {
+    if (en.isIntersecting) {
+      en.target.style.transitionDelay = (i * 70) + "ms";
+      en.target.classList.add("in");
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.14 });
+$$(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
