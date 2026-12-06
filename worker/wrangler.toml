@@ -1,0 +1,11 @@
+name = "neon-studio"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "REMPLACER_PAR_L_ID_DU_NAMESPACE"
+
+[vars]
+DAILY_LIMIT = "25"
+ALLOWED_ORIGIN = "https://oueddev.github.io"
