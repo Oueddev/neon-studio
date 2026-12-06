@@ -153,7 +153,7 @@ export default {
       let body;
       try { body = await request.json(); } catch { return json({ error: "JSON invalide" }, 400); }
 
-      const { prenom, occasion, style, voix, details, pack } = body || {};
+      const { prenom, occasion, style, voix, details, pack, tel } = body || {};
       if (!prenom || !details) return json({ error: "prénom et détails obligatoires" }, 422);
 
       const ip = request.headers.get("cf-connecting-ip") || "anon";
@@ -170,7 +170,7 @@ export default {
         details
       ].join(". ");
 
-      const order = { id, prenom, occasion, style, voix, details, pack, prompt, createdAt: Date.now() };
+      const order = { id, prenom, occasion, style, voix, details, pack, tel: tel || null, prompt, createdAt: Date.now() };
       const engine = pickEngine(env, body.provider);
 
       if (!engine) {
@@ -180,7 +180,7 @@ export default {
           await fetch(env.ORDER_HOOK, {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ text: `Nouvelle commande ${id}\n${prenom} · ${occasion}\n${style} · ${voix}\n${details}` })
+            body: JSON.stringify({ text: `Nouvelle commande ${id}\n${prenom} · ${occasion}\n${style} · ${voix}\n${details}\nWhatsApp : ${tel || "non fourni"}` })
           }).catch(() => {});
         }
         return json({ id, status: "pending_manual", engine: null });
