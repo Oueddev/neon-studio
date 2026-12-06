@@ -1,0 +1,11 @@
+name = "lmstudio-zik"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "04da0caf554743618d8b237a89505346"
+
+[vars]
+DAILY_LIMIT = "25"
+ALLOWED_ORIGIN = "https://oueddev.github.io"
