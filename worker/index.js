@@ -212,6 +212,38 @@ export default {
       return json({ id, status: job.status, audio: job.audio || null, engine: job.provider || null });
     }
 
+    if (url.pathname.startsWith("/api/admin/")) {
+      const token = request.headers.get("x-admin-token") || url.searchParams.get("t");
+      if (!env.JOBS_TOKEN || token !== env.JOBS_TOKEN) return json({ error: "non autorise" }, 401);
+
+      if (url.pathname === "/api/admin/orders") {
+        const listed = await env.KV.list({ prefix: "order:", limit: 100 });
+        const items = [];
+        for (const k of listed.keys) {
+          const raw = await env.KV.get(k.name);
+          if (raw) items.push(JSON.parse(raw));
+        }
+        items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        return json({ count: items.length, orders: items });
+      }
+
+      if (url.pathname === "/api/admin/deliver" && request.method === "POST") {
+        let body;
+        try { body = await request.json(); } catch { return json({ error: "JSON invalide" }, 400); }
+        if (!body.id) return json({ error: "id manquant" }, 422);
+        const raw = await env.KV.get("order:" + body.id);
+        if (!raw) return json({ error: "commande inconnue" }, 404);
+        const job = JSON.parse(raw);
+        job.status = body.status || "done";
+        if (body.audio) job.audio = body.audio;
+        if (body.note) job.note = body.note;
+        job.deliveredAt = Date.now();
+        await env.KV.put("order:" + body.id, JSON.stringify(job), { expirationTtl: 604800 });
+        return json({ ok: true, id: body.id, status: job.status });
+      }
+      return json({ error: "route admin inconnue" }, 404);
+    }
+
     if (url.pathname === "/") return json({ service: "neon-studio", ok: true });
     return json({ error: "route inconnue" }, 404);
   }
