@@ -1,0 +1,24 @@
+name: Sauvegarde archive
+on:
+  schedule:
+    - cron: '40 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fabriquer l archive
+        run: |
+          git archive --format=zip -o sauvegarde.zip HEAD
+          ls -lh sauvegarde.zip
+      - name: Publier la sauvegarde
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view sauvegarde >/dev/null 2>&1 || gh release create sauvegarde --title "Sauvegarde automatique" --notes "Archive complete du depot, remise a jour chaque nuit."
+          gh release upload sauvegarde sauvegarde.zip --clobber
